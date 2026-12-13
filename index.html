@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花禮型錄｜几朵 A FEW FLOWERS</title>
+<meta name="description" content="士林劍潭的小花園　几朵提供鮮花、永生花、花禮設計、花藝佈置與課程　透過官方 LINE 預約">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=portfolio-filters">
+<script src="catalog.js?v=portfolio-filters" defer></script>
+<script src="order.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#" aria-label="几朵首頁"><img src="logo.jpg" alt=""><span>几朵 <small>A FEW FLOWERS</small></span></a>
+<nav aria-label="主選單"><a href="#about">關於几朵</a><a href="#collection">花禮型錄</a><a href="#guide">訂花指南</a><a href="#pickup">取花資訊</a></nav>
+<a class="outline header-order" href="https://lin.ee/SS1QwSl">LINE 訂花</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div class="intro"><p class="english">A Little Secret Garden in the City</p><h1>在士林劍潭<br>藏著一座小花園</h1><a class="button" href="#about">走進几朵花店</a></div>
+<figure class="hero-photo"><img src="studio-hero.webp" alt="几朵花店內擺放白蘭與各色花材的花牆" fetchpriority="high"><figcaption>几朵花店一景</figcaption></figure>
+</div></section>
+<section class="wrap section story" id="about" aria-labelledby="story-title">
+<div class="story-copy">
+<p class="english">Our Story</p>
+<h2 id="story-title">想送花的那天<br>總有一句話想說</h2>
+<p>几朵是以花藝為核心的美學品牌<br>我們把花帶進日常<br>也陪你準備值得記住的時刻</p>
+</div>
+<div class="services">
+<h3>在几朵可以做什麼？</h3>
+<dl>
+<dt>挑一份花禮</dt><dd>鮮花、永生花、客製花禮設計<br>也提供企業花禮與喪禮花禮</dd>
+<dt><a href="#event-works">為空間佈置花景</a></dt><dd>花藝佈置可透過 LINE 討論場合、場地與想要的風格</dd>
+<dt>親手做一束花</dt><dd>花藝課程可透過 LINE 詢問<br>具 KFTA 韓國花藝教育協會相關證照</dd>
+</dl>
+<a class="text-link" href="https://lin.ee/SS1QwSl">LINE 詢問花藝服務</a>
+</div>
+</section>
+<section class="wrap section" id="collection">
+<div class="section-heading"><div><p class="english">The Collection</p><h2>花禮型錄</h2></div><a class="text-link" href="https://www.instagram.com/a_few_flowers00/">Instagram 看實拍作品</a></div>
+<p class="muted">几朵花禮實拍<br>當季供應與報價請透過 LINE 確認</p>
+<details class="portfolio-section">
+<summary>花禮作品</summary>
+<div class="portfolio-filters" role="group" aria-label="花禮分類">
+<button type="button" data-filter="all" aria-pressed="true" aria-controls="gallery">全部花禮</button>
+<button type="button" data-filter="fresh" aria-pressed="false" aria-controls="gallery">鮮花</button>
+<button type="button" data-filter="preserved" aria-pressed="false" aria-controls="gallery">永生花</button>
+</div>
+<p class="sr" id="gallery-status" role="status"></p>
+<div class="gallery" id="gallery"></div>
+</details>
+<details class="portfolio-section">
+<summary>高架花禮</summary>
+<div id="stand-works"><div class="gallery" id="stand-gallery"></div></div>
+</details>
+<details class="portfolio-section">
+<summary>花藝佈置</summary>
+<div id="event-works"><div class="gallery" id="event-gallery"></div></div>
+</details>
+</section>
+<section class="guide" id="guide"><div class="wrap section">
+<p class="english">Order Guide</p>
+<h2>訂花指南</h2>
+<p>網路訂花建議提前 2–3 天透過官方 LINE 預訂<br>節慶期間請提早安排</p>
+<nav class="guide-links" aria-label="訂花指南快速導覽">
+<a href="#sizes">尺寸與價位</a><a href="#prepare">訂花表單</a><a href="#terms">訂購須知</a><a href="#pickup">取花與配送</a><a href="#care">花禮養護</a>
+</nav>
+<div class="guide-block" id="sizes">
+<h3>尺寸與價位</h3>
+<p>點選尺寸開始填寫訂花需求</p>
+<svg width="0" height="0" aria-hidden="true" class="size-art-definitions">
+<defs>
+<g id="size-figure" fill="none" stroke="#8a7668" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+<path d="M55 32c-3-12 4-23 16-23 11 0 18 9 18 19m-44 0c-6 5 10 10 24 11 13 2 28 1 27-3-1-5-38-12-51-8Zm10 10c0 5-1 8-4 12l5 2c1 5 4 7 8 6l3 5m17-25c-1 9 0 15 4 24 3 8 6 18 7 28 1 5-3 8-8 8H66m14-32c2 5 5 13 6 22l-24 3m-1 8c-5 10-8 19-10 30m37-30c4 10 7 20 9 30m-30-67c-3 3-7 8-9 13"/>
+</g>
+<g id="size-flower" fill="var(--petal)" stroke="currentColor" stroke-width=".22">
+<path d="M0-1C.35-1 .63-.73.61-.42 1.04-.48 1.12.07.77.31.95.62.64.94.27.78.09 1.12-.4 1-.47.65-.87.82-1.11.35-.81.08-1.05-.24-.76-.69-.42-.59-.42-.84-.25-1 0-1Z"/>
+<circle r=".24" fill="currentColor" stroke="none"/>
+</g>
+</defs>
+</svg>
+<div class="sizes" aria-label="選擇花束尺寸">
+<a href="#order-form" data-size="XS"><svg class="size-art" viewBox="0 0 110 136" aria-hidden="true" focusable="false"><use href="#size-figure"/><path d="M37 68 Q40 80 44 94 M43 73 Q46 80 44 94 M31 75 Q34 80 44 94 M44 93l-8 15m8-15 2 17m-2-17c-14-2-11-10 0 0 10-8 14-1 0 0" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><use href="#size-flower" transform="translate(37 68) scale(4)"/><use href="#size-flower" transform="translate(43 73) scale(4)"/><use href="#size-flower" transform="translate(31 75) scale(3.5)"/></svg><strong>XS</strong><span>NT$980 以下</span></a><a href="#order-form" data-size="S"><svg class="size-art" viewBox="0 0 110 136" aria-hidden="true" focusable="false"><use href="#size-figure"/><path d="M36 63 Q39 80 44 94 M45 67 Q48 80 44 94 M29 70 Q32 80 44 94 M39 74 Q42 80 44 94 M47 76 Q50 80 44 94 M44 93l-8 15m8-15 2 17m-2-17c-14-2-11-10 0 0 10-8 14-1 0 0" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><use href="#size-flower" transform="translate(36 63) scale(5)"/><use href="#size-flower" transform="translate(45 67) scale(4.5)"/><use href="#size-flower" transform="translate(29 70) scale(4)"/><use href="#size-flower" transform="translate(39 74) scale(5)"/><use href="#size-flower" transform="translate(47 76) scale(3)"/></svg><strong>S</strong><span>NT$1,000–1,980</span></a><a href="#order-form" data-size="M"><svg class="size-art" viewBox="0 0 110 136" aria-hidden="true" focusable="false"><use href="#size-figure"/><path d="M37 56 Q40 80 44 94 M48 60 Q51 80 44 94 M27 64 Q30 80 44 94 M39 68 Q42 80 44 94 M52 71 Q55 80 44 94 M29 75 Q32 80 44 94 M43 77 Q46 80 44 94 M44 93l-8 15m8-15 2 17m-2-17c-14-2-11-10 0 0 10-8 14-1 0 0" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><use href="#size-flower" transform="translate(37 56) scale(6)"/><use href="#size-flower" transform="translate(48 60) scale(5)"/><use href="#size-flower" transform="translate(27 64) scale(5)"/><use href="#size-flower" transform="translate(39 68) scale(6)"/><use href="#size-flower" transform="translate(52 71) scale(4.5)"/><use href="#size-flower" transform="translate(29 75) scale(4)"/><use href="#size-flower" transform="translate(43 77) scale(4)"/></svg><strong>M</strong><span>NT$2,000–2,980</span></a><a href="#order-form" data-size="L"><svg class="size-art" viewBox="0 0 110 136" aria-hidden="true" focusable="false"><use href="#size-figure"/><path d="M36 49 Q39 80 44 94 M49 53 Q52 80 44 94 M25 57 Q28 80 44 94 M59 61 Q62 80 44 94 M34 62 Q37 80 44 94 M46 67 Q49 80 44 94 M21 70 Q24 80 44 94 M33 75 Q36 80 44 94 M53 75 Q56 80 44 94 M43 79 Q46 80 44 94 M44 93l-8 15m8-15 2 17m-2-17c-14-2-11-10 0 0 10-8 14-1 0 0" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><use href="#size-flower" transform="translate(36 49) scale(6)"/><use href="#size-flower" transform="translate(49 53) scale(7)"/><use href="#size-flower" transform="translate(25 57) scale(5)"/><use href="#size-flower" transform="translate(59 61) scale(5)"/><use href="#size-flower" transform="translate(34 62) scale(7)"/><use href="#size-flower" transform="translate(46 67) scale(6)"/><use href="#size-flower" transform="translate(21 70) scale(4)"/><use href="#size-flower" transform="translate(33 75) scale(5)"/><use href="#size-flower" transform="translate(53 75) scale(5)"/><use href="#size-flower" transform="translate(43 79) scale(4)"/></svg><strong>L</strong><span>NT$3,000–4,980</span></a><a href="#order-form" data-size="XL"><svg class="size-art" viewBox="0 0 110 136" aria-hidden="true" focusable="false"><use href="#size-figure"/><path d="M37 40 Q40 80 44 94 M51 45 Q54 80 44 94 M23 48 Q26 80 44 94 M64 51 Q67 80 44 94 M35 54 Q38 80 44 94 M52 59 Q55 80 44 94 M16 61 Q19 80 44 94 M67 64 Q70 80 44 94 M25 67 Q28 80 44 94 M41 69 Q44 80 44 94 M56 73 Q59 80 44 94 M29 79 Q32 80 44 94 M45 80 Q48 80 44 94 M44 93l-8 15m8-15 2 17m-2-17c-14-2-11-10 0 0 10-8 14-1 0 0" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><use href="#size-flower" transform="translate(37 40) scale(7)"/><use href="#size-flower" transform="translate(51 45) scale(7)"/><use href="#size-flower" transform="translate(23 48) scale(6)"/><use href="#size-flower" transform="translate(64 51) scale(6)"/><use href="#size-flower" transform="translate(35 54) scale(8)"/><use href="#size-flower" transform="translate(52 59) scale(7)"/><use href="#size-flower" transform="translate(16 61) scale(5)"/><use href="#size-flower" transform="translate(67 64) scale(5)"/><use href="#size-flower" transform="translate(25 67) scale(7)"/><use href="#size-flower" transform="translate(41 69) scale(8)"/><use href="#size-flower" transform="translate(56 73) scale(6)"/><use href="#size-flower" transform="translate(29 79) scale(5)"/><use href="#size-flower" transform="translate(45 80) scale(5)"/></svg><strong>XL</strong><span>NT$5,000 起</span></a>
+<a href="#order-form" data-size="XXL"><svg class="size-art" viewBox="0 0 110 136" aria-hidden="true" focusable="false"><use href="#size-figure"/><path d="M14 56 44 94 78 54M23 42 44 94 68 40M44 32v62m0 0-9 17m9-17 6 18" fill="none" stroke="currentColor"/><use href="#size-flower" transform="translate(14 56) scale(9)"/><use href="#size-flower" transform="translate(23 42) scale(9)"/><use href="#size-flower" transform="translate(44 32) scale(10)"/><use href="#size-flower" transform="translate(68 40) scale(9)"/><use href="#size-flower" transform="translate(78 54) scale(9)"/><use href="#size-flower" transform="translate(33 57) scale(11)"/><use href="#size-flower" transform="translate(55 55) scale(11)"/><use href="#size-flower" transform="translate(25 72) scale(8)"/><use href="#size-flower" transform="translate(64 73) scale(8)"/><use href="#size-flower" transform="translate(44 76) scale(10)"/></svg><strong>XXL</strong><span>NT$10,000 起</span></a>
+</div>
+<p class="muted">尺寸與價格僅供參考<br>節日或使用進口花材時可能調整<br>提袋加購 NT$50<br>滿 NT$1,000 贈提袋</p>
+</div>
+<div class="guide-block" id="prepare">
+<h3 id="order-form" tabindex="-1">填寫訂花需求</h3>
+<p>帶有選填標示的欄位可以略過<br>填完可整理成訊息並透過官方 LINE 詢問</p>
+<noscript><p>請直接透過 <a href="https://lin.ee/SS1QwSl">官方 LINE</a> 提供尺寸、日期與取花方式</p></noscript>
+<form class="order-form" aria-labelledby="order-form" hidden>
+<div class="order-fields">
+<label>尺寸與參考價<select name="size" required><option value="">請選擇尺寸</option></select></label>
+<label>希望取花或送達日期<input name="date" type="date" required></label>
+<label>取花方式<select name="delivery" required><option value="">請選擇方式</option><option>劍潭自取</option><option>機車配送</option><option>汽車配送</option><option>請協助建議</option></select></label>
+<label>想訂的花禮<select name="flowers"><option>請協助推薦</option><option>鮮花</option><option>永生花</option><option>有錢花</option><option>其他花禮</option></select></label>
+<label>用途或送禮場合（選填）<input name="occasion" placeholder="例如生日或送給自己" maxlength="80"></label>
+<label>預算（選填）<input name="budget" placeholder="例如 NT$1,500" maxlength="40"></label>
+<label class="order-wide">色系與其他需求（選填）<textarea name="notes" rows="3" maxlength="400" placeholder="例如奶油白花束、下午取花或配送區域"></textarea></label>
+</div>
+<p class="muted">參考照片可在 LINE 補傳<br>花材、金額與取花時間以 LINE 確認為準</p>
+<button type="submit" class="button">整理訂花訊息</button>
+<div class="order-message" hidden>
+<label>可複製的訂花訊息<textarea id="order-summary" rows="8" readonly></textarea></label>
+<div class="order-actions"><button class="outline" type="button" id="copy-order">複製訊息</button><a class="button" href="https://lin.ee/SS1QwSl" target="_blank" rel="noopener">開啟官方 LINE</a></div>
+<p class="muted">請將訊息貼到 LINE 並送出</p>
+<p id="order-status" role="status"></p>
+</div>
+</form>
+</div>
+<div class="guide-block" id="terms">
+<h3>訂購須知</h3>
+<details open><summary>預訂與付款</summary><p>請提供姓名、電話及預計自取時間<br>付款後訂單成立<br>客製風格或特殊需求請提前討論預訂</p></details>
+<details><summary>季節花材與手工製作</summary><p>花材依季節供應<br>缺貨時會以相近風格或同色系花材替代<br>每件作品皆為手工製作<br>成品會與參考照片略有差異</p></details>
+<details><summary>退款與收花問題</summary><p>花材須提前準備<br>訂購後恕不退款<br>鮮花可能有自然小傷<br>收到花禮後若發現發霉、斷頭等嚴重瑕疵或其他問題<br>請第一時間拍照並透過 LINE 聯絡几朵</p></details>
+<a class="button order" href="https://lin.ee/SS1QwSl">LINE 訂花</a>
+</div>
+</div></section>
+<section class="wrap section pickup" id="pickup">
+<div>
+<p class="english">Pickup &amp; Delivery</p>
+<h2>在劍潭取花</h2>
+<address>111臺北市士林區承德里基河路16之8號</address>
+<p>劍潭捷運站 2 號出口正對面</p>
+<p><strong>營業時間</strong><br>24 小時自助選花<br>11:00–18:00 現場人員服務</p>
+<p><a class="outline" href="https://www.google.com/maps/search/?api=1&amp;query=111%E8%87%BA%E5%8C%97%E5%B8%82%E5%A3%AB%E6%9E%97%E5%8D%80%E6%89%BF%E5%BE%B7%E9%87%8C%E5%9F%BA%E6%B2%B3%E8%B7%AF16%E4%B9%8B8%E8%99%9F" target="_blank" rel="noopener">在 Google 地圖查看地址</a></p>
+</div>
+<div class="services">
+<h3>自取路線</h3>
+<p>請依約定時間到新地址取花<br>詳細取花方式請透過官方 LINE 確認</p>
+<h3>預約配送</h3>
+<p>可協助安排機車或汽車配送<br>運費依地區計算</p>
+</div>
+</section>
+<section class="guide" id="care"><div class="wrap section">
+<p class="english">Flower Care</p><h2>讓花多陪你幾天</h2>
+<div class="care-grid">
+<div class="services"><h3>鮮花養護</h3><ul><li>拆開包裝後將花腳斜剪 1–2 公分再放入裝有清水的花瓶</li><li>放在陰涼通風處並避開日曬、冷氣直吹和高溫</li><li>葉片或花瓣老化時可適時移除</li><li>花期通常約 3–7 天<br>夏季氣溫較高時可能縮短</li></ul></div>
+<div class="services"><h3>永生花養護</h3><ul><li>保持乾燥通風並避開陽光直射與潮濕</li><li>無需澆水或噴水以免花材受潮變色</li><li>有灰塵時可用柔軟的刷子輕刷</li><li>正常保存約可維持 1–3 年<br>實際時間依環境而異</li></ul></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap footer"><div><p class="english">A bloom for a special you</p><h2>聯絡几朵</h2><p><a class="text-link" href="https://lin.ee/SS1QwSl">官方 LINE @463afhzl</a></p><a class="text-link" href="https://www.instagram.com/a_few_flowers00/">Instagram @a_few_flowers00</a></div>
+<address><strong>几朵商行</strong><br>統一編號 00701148<br><a href="#pickup">查看取花位置</a><br><a href="tel:+886908598005">0908-598-005</a><br><a href="mailto:afewflowers00@gmail.com">afewflowers00@gmail.com</a></address></div></footer>
+<dialog id="detail" aria-labelledby="detail-title"><div class="detail-grid"><img id="detail-photo" alt=""><div class="detail-copy"><form method="dialog"><button class="close" aria-label="關閉">×</button></form><p id="detail-category" class="muted"></p><h2 id="detail-title"></h2><p id="detail-description"></p><a class="button" href="https://lin.ee/SS1QwSl">LINE 詢問</a></div></div></dialog>
+</body></html>
