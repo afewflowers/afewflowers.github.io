@@ -66,7 +66,10 @@ const albums = [
     ],
   },
   {
-    id: 'class', name: '花藝課程', items: [
+    id: 'class', name: '花藝課程',
+    // 封面用店內花材牆（不是作品，所以不放進 items）
+    cover: 'thumbs/cover-class.webp?v=1',
+    items: [
       ['christmas', '聖誕手作課程', '聖誕花圈 NT$2,680・永生聖誕樹 NT$1,980・聖誕蠟燭抱抱桶 NT$1,280　親手創造屬於你的聖誕儀式感'],
       ['class-workshop', '花藝體驗課程', '小瓶花設計 NT$990・花束設計含包裝 NT$1,980・花籃插花設計 NT$2,500・盆花設計 NT$2,890　適合初學者，作品課程結束後帶回'],
     ],
