@@ -75,7 +75,18 @@ const albums = [
 
 // ?v= 讓修圖後的新照片不會被手機快取住舊版
 const photoOf = (id) => `work-${id}.webp?v=2`;
+// 相簿格子用小縮圖（tools/thumbs.py 產生），點開大圖才載原圖
+const thumbOf = (id) => `thumbs/work-${id}.webp?v=2`;
 const $ = (selector) => document.querySelector(selector);
+
+// 圖片載好才淡入，不會一格一格跳出來
+function fadeIn(img) {
+  img.decoding = 'async';
+  img.classList.add('fade');
+  const show = () => img.classList.add('ready');
+  if (img.complete && img.naturalWidth) show();
+  else img.addEventListener('load', show, { once: true });
+}
 const albumGrid = $('#albums');
 const albumDialog = $('#album');
 const albumGallery = $('#album-gallery');
@@ -83,7 +94,12 @@ const detail = $('#detail');
 
 function openDetail(album, [id, name, description]) {
   const photo = $('#detail-photo');
-  photo.src = photoOf(id);
+  // 先放已經載好的縮圖，原圖載完再換上，打開時不會空白
+  photo.src = thumbOf(id);
+  photo.dataset.id = id;
+  const full = new Image();
+  full.onload = () => { if (photo.dataset.id === id) photo.src = full.src; };
+  full.src = photoOf(id);
   photo.alt = name;
   $('#detail-category').textContent = album.name;
   $('#detail-title').textContent = name;
@@ -103,8 +119,9 @@ function openAlbum(album) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'card';
-    button.innerHTML = `<img src="${photoOf(item[0])}" alt="" loading="lazy"><span class="card-name"></span>`;
+    button.innerHTML = `<img src="${thumbOf(item[0])}" alt="" loading="lazy" width="600" height="750"><span class="card-name"></span>`;
     button.querySelector('.card-name').textContent = item[1];
+    fadeIn(button.querySelector('img'));
     button.addEventListener('click', () => openDetail(album, item));
     albumGallery.append(button);
   }
@@ -117,8 +134,9 @@ for (const album of albums) {
   const tile = document.createElement('button');
   tile.type = 'button';
   tile.className = 'album-tile';
-  const cover = album.cover || photoOf(album.items[0][0]);
-  tile.innerHTML = `<img src="${cover}" alt="" loading="lazy"><span class="album-name"></span><span class="album-count"></span>`;
+  const cover = album.cover || thumbOf(album.items[0][0]);
+  tile.innerHTML = `<img src="${cover}" alt="" loading="lazy" width="600" height="750"><span class="album-name"></span><span class="album-count"></span>`;
+  fadeIn(tile.querySelector('img'));
   tile.querySelector('.album-name').textContent = album.name;
   tile.querySelector('.album-count').textContent = album.items.length ? `${album.items.length} 件作品` : '歡迎詢問';
   tile.addEventListener('click', () => openAlbum(album));
