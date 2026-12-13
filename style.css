@@ -204,3 +204,9 @@ body:has(dialog[open]){overflow:hidden}
   .mobile-line{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10;padding:13px;text-align:center;background:var(--brown);color:#fff;text-decoration:none;font-weight:500;letter-spacing:.06em;box-shadow:0 6px 20px #382a2340}
   body{padding-bottom:76px}
 }
+
+/* v6：作品卡片排版一致 */
+#album .gallery{align-items:start}
+#album .card{border-bottom:0;padding:0}
+#album .card img{aspect-ratio:4/5;object-fit:cover;border-radius:2px;background:var(--tea)}
+#album .card-name{font:500 clamp(15px,1.6vw,18px)/1.4 var(--serif);margin-top:10px;text-align:center;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

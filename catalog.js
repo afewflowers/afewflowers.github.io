@@ -73,7 +73,8 @@ const albums = [
   },
 ];
 
-const photoOf = (id) => `work-${id}.webp`;
+// ?v= 讓修圖後的新照片不會被手機快取住舊版
+const photoOf = (id) => `work-${id}.webp?v=2`;
 const $ = (selector) => document.querySelector(selector);
 const albumGrid = $('#albums');
 const albumDialog = $('#album');
