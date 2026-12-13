@@ -128,3 +128,19 @@ dialog::backdrop{background:#382a23aa}
 .portfolio-filters button{min-height:44px;padding:6px 14px;border:1px solid var(--line);background:var(--cream)}
 .portfolio-filters button:hover{border-color:var(--brown)}
 .portfolio-filters button[aria-pressed="true"]{border-color:var(--brown);background:var(--brown);color:#fff}
+
+/* v2 */
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.card img{transition:filter .2s,transform .4s}
+.card{overflow:hidden}
+.card:hover img{transform:scale(1.02)}
+body:has(dialog[open]){overflow:hidden}
+.mobile-line{display:none}
+.detail-hint{font-size:13px;margin:8px 0 0}
+.detail-copy{position:static}
+.close{z-index:1;right:10px;top:10px}
+@media(max-width:760px){
+  .mobile-line{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10;padding:13px;text-align:center;background:var(--brown);color:#fff;text-decoration:none;font-weight:500;letter-spacing:.06em;box-shadow:0 6px 20px #382a2340}
+  body{padding-bottom:76px}
+}

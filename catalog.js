@@ -65,6 +65,18 @@ for (const [id, name, type, description, section = 'gifts'] of bouquets) {
   galleries[section].append(card);
 }
 
+// Tap the dark area around the popup to close it
+detail.addEventListener('click', (event) => {
+  if (event.target === detail) detail.close();
+});
+
+// "LINE 詢問" in the popup copies the work's name so it can be pasted into LINE
+const detailLine = detail.querySelector('a.button');
+detailLine.addEventListener('click', () => {
+  const name = document.querySelector('#detail-title').textContent;
+  navigator.clipboard?.writeText(`您好！我想詢問「${name}」這款花禮`).catch(() => {});
+});
+
 const filters = document.querySelectorAll('.portfolio-filters button');
 const galleryStatus = document.querySelector('#gallery-status');
 

@@ -51,4 +51,9 @@ document.querySelector('#copy-order').addEventListener('click', async () => {
   }
 });
 
+// No past dates in the date picker (local time, not UTC)
+const today = new Date();
+today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+orderForm.elements.date.min = today.toISOString().slice(0, 10);
+
 orderForm.hidden = false;
