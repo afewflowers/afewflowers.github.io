@@ -51,10 +51,9 @@ const albums = [
     ],
   },
   {
-    id: 'class', name: '花藝課程', items: [],
-    // 還沒有課程照片時用店內照片當封面
-    cover: 'studio-hero.webp',
-    empty: '課程照片整理中\n課程內容與時間歡迎透過 LINE 詢問',
+    id: 'class', name: '花藝課程', items: [
+      ['class-workshop', '花藝體驗課程', '小瓶花設計 NT$990・花束設計含包裝 NT$1,980・花籃插花設計 NT$2,500・盆花設計 NT$2,890　適合初學者，作品課程結束後帶回'],
+    ],
   },
 ];
 
@@ -72,6 +71,9 @@ function openDetail(album, [id, name, description]) {
   $('#detail-category').textContent = album.name;
   $('#detail-title').textContent = name;
   $('#detail-description').textContent = description;
+  detail.dataset.ask = album.id === 'class'
+    ? `您好！我想預約「${name}」`
+    : `您好！我想詢問「${name}」這款花禮`;
   detail.showModal();
 }
 
@@ -129,6 +131,5 @@ for (const dialog of [albumDialog, detail]) {
 
 // 作品視窗的「LINE 詢問這款」會先複製作品名稱，到 LINE 貼上即可
 detail.querySelector('a.button').addEventListener('click', () => {
-  const name = $('#detail-title').textContent;
-  navigator.clipboard?.writeText(`您好！我想詢問「${name}」這款花禮`).catch(() => {});
+  navigator.clipboard?.writeText(detail.dataset.ask).catch(() => {});
 });
