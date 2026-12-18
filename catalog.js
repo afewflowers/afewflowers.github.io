@@ -2,7 +2,9 @@
 // 每本相簿的第一張照片就是封面。新增作品：把照片存成 work-<id>.webp，再在對應相簿的 items 加一行 [id, 名稱, 描述]
 const albums = [
   {
-    id: 'fresh', name: '鮮花', items: [
+    id: 'fresh', name: '鮮花',
+    price: 'NT$980 起', priceLines: ['小花束 NT$980 起', '中型花束 NT$2,000 起', '大型花束 NT$3,000 起'],
+    items: [
       ['01', '春日來信', '粉白花材搭配米色包裝與珍珠細節'],
       ['02', '野地微風', '白色小花、淺粉點綴與自然伸展的枝葉'],
       ['03', '玫瑰晨霧', '奶油與裸粉色玫瑰並搭配白色包裝'],
@@ -20,7 +22,9 @@ const albums = [
     ],
   },
   {
-    id: 'preserved', name: '永生花', items: [
+    id: 'preserved', name: '永生花',
+    price: 'NT$1,280 起', priceLines: ['小花束・桌花 NT$1,280 起', '玻璃鐘罩・中大型花束 NT$1,980 起'],
+    items: [
       ['blush', '粉雲情書', '粉白玫瑰搭配輕盈白色枝材與緞帶'],
       ['teddy', '奶油抱抱', '奶油白花材搭配兩隻玩偶與白色包裝'],
       ['09', '粉玫瑰玻璃鐘罩', '粉色玫瑰搭配玻璃罩與金色底座'],
@@ -32,7 +36,9 @@ const albums = [
     ],
   },
   {
-    id: 'opening', name: '開幕花', items: [
+    id: 'opening', name: '開幕花・花籃',
+    price: 'NT$1,980 起', priceLines: ['花籃 NT$1,980 起', '高架開幕花禮 NT$3,000 起'],
+    items: [
       ['orchid', '緋蘭盛放', '桃紅花朵襯著深綠葉片與垂墜白蘭的高架花禮'],
       ['sun-orchid', '金陽白蘭', '明黃色花材與垂墜白蘭襯著寬葉'],
       ['orange-stand', '橙光正盛', '橙黃花材與自然枝葉組成高架花禮'],
@@ -47,7 +53,9 @@ const albums = [
     ],
   },
   {
-    id: 'bouquet', name: '捧花', items: [
+    id: 'bouquet', name: '捧花',
+    price: 'NT$2,000 起', priceLines: ['新娘手捧花 NT$2,000 起', '依花材與造型報價'],
+    items: [
       ['bouquet-orchid', '蝴蝶蘭瀑布捧花', '白色蝴蝶蘭垂墜，搭配淡紫花材與珍珠串'],
       ['bouquet-white', '純白雛菊捧花', '白色非洲菊、桔梗與滿天星，點綴淡粉玫瑰'],
       ['bouquet-pastel', '粉藍蕾絲捧花', '粉玫瑰與淡藍飛燕草，蕾絲緞帶加珍珠串'],
@@ -56,7 +64,9 @@ const albums = [
     ],
   },
   {
-    id: 'event', name: '花藝佈置', items: [
+    id: 'event', name: '花藝佈置',
+    price: '依場地報價', priceLines: ['婚禮・派對・店面佈置', '歡迎提供場地照片與預算評估'],
+    items: [
       ['venue', '白綠花境', '白花與綠葉勾勒出場地入口與拍照區'],
       ['table', '暖白桌景', '黃白花材沿著白色桌布自然垂落'],
       ['pink-party', '粉色派對花境', '粉色花瀑搭配粉黑氣球、白色聖誕樹與迎賓牌的派對佈置'],
@@ -67,6 +77,7 @@ const albums = [
   },
   {
     id: 'class', name: '花藝課程',
+    price: 'NT$990 起', priceLines: ['小瓶花 NT$990・花束 NT$1,980', '花籃 NT$2,500・盆花 NT$2,890'],
     // 封面用店內花材牆（不是作品，所以不放進 items）
     cover: 'thumbs/cover-class.webp?v=1',
     items: [
@@ -115,7 +126,8 @@ function openDetail(album, [id, name, description]) {
 
 function openAlbum(album) {
   $('#album-title').textContent = album.name;
-  $('#album-count').textContent = album.items.length ? `${album.items.length} 件作品` : '';
+  $('#album-count').textContent = [album.items.length ? `${album.items.length} 件作品` : '', album.price ? `參考價 ${album.price}` : '']
+    .filter(Boolean).join('・');
   albumGallery.replaceChildren();
   $('#album-empty').textContent = album.items.length ? '' : album.empty;
   for (const item of album.items) {
@@ -144,6 +156,34 @@ for (const album of albums) {
   tile.querySelector('.album-count').textContent = album.items.length ? `${album.items.length} 件作品` : '歡迎詢問';
   tile.addEventListener('click', () => openAlbum(album));
   albumGrid.append(tile);
+}
+
+// 價目表：資料來自上面每本相簿的 price / priceLines，改價格只要改上面
+const priceList = $('#price-list');
+if (priceList) {
+  for (const album of albums) {
+    if (!album.price) continue;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'price-card';
+    card.innerHTML = '<span class="price-name"></span><span class="price-from"></span><ul class="price-lines"></ul><span class="price-link">看作品</span>';
+    card.querySelector('.price-name').textContent = album.name;
+    card.querySelector('.price-from').textContent = album.price;
+    for (const line of album.priceLines || []) {
+      const li = document.createElement('li');
+      // 價格（例如「NT$1,280 起」）不讓它斷成兩行
+      for (const part of line.split(/(NT\$[\d,]+(?: 起)?)/)) {
+        if (!part) continue;
+        const span = document.createElement('span');
+        span.textContent = part;
+        if (part.startsWith('NT$')) span.className = 'nowrap';
+        li.append(span);
+      }
+      card.querySelector('.price-lines').append(li);
+    }
+    card.addEventListener('click', () => openAlbum(album));
+    priceList.append(card);
+  }
 }
 
 // 直接用網址打開某本相簿，例如 #album-opening
